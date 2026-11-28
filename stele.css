@@ -1,0 +1,80 @@
+@keyframes silkWave {
+            0% { transform: translateX(0) translateY(0) scaleY(1); }
+            50% { transform: translateX(-2%) translateY(6px) scaleY(1.04); }
+            100% { transform: translateX(0) translateY(0) scaleY(1); }
+        }
+
+        @keyframes silkWaveReverse {
+            0% { transform: translateX(0) translateY(0) scaleY(1); }
+            50% { transform: translateX(2%) translateY(-6px) scaleY(0.96); }
+            100% { transform: translateX(0) translateY(0) scaleY(1); }
+        }
+
+        .animate-silk-1 {
+            animation: silkWave 8s ease-in-out infinite;
+        }
+        .animate-silk-2 {
+            animation: silkWaveReverse 11s ease-in-out infinite;
+        }
+
+        /* Destellos dorados / pétalos flotantes */
+        @keyframes floatSparkle {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.4; }
+            50% { transform: translateY(-18px) rotate(12deg); opacity: 0.9; }
+        }
+
+        .sparkle-float {
+            animation: floatSparkle 6s ease-in-out infinite;
+        }
+
+        /* Movimiento suave de tijeras decorativas */
+        @keyframes scissorSnip {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-8deg); }
+            50% { transform: rotate(4deg); }
+            75% { transform: rotate(-4deg); }
+        }
+
+        .group:hover .animate-snip {
+            animation: scissorSnip 1.2s ease-in-out infinite;
+        }
+
+        /* Aparición suave al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Brillo satinado en botones */
+        .btn-satin {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-satin::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(25deg);
+            transition: all 0.6s ease;
+        }
+        .btn-satin:hover::after {
+            left: 130%;
+        }
+
+        /* Ocultar barra de scroll horizontal en filtros móviles */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }

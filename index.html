@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EdyNur | Alta Peluquería, Peinados y Belleza</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond (Elegante Serif) & Plus Jakarta Sans (Limpia Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="img/faviconEdy.ico" type="image/ico">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configuración de Tailwind con paleta personalizada EdyNur -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF7F5',
+                        champagne: '#F2E6DF',
+                        rosegold: {
+                            light: '#E6B8A2',
+                            DEFAULT: '#C98A75',
+                            dark: '#A66955',
+                        },
+                        charcoal: {
+                            light: '#4A4442',
+                            DEFAULT: '#241F1E',
+                            dark: '#171413',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased selection:bg-rosegold/30 selection:text-charcoal-dark overflow-x-hidden">
+
+    <!-- =====================================================================
+         1. BARRA DE NAVEGACIÓN FIJA (STICKY NAVBAR)
+         ===================================================================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-cream/85 backdrop-blur-md border-b border-rosegold/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logotipo EdyNur con emblema de ondas de cabello -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-rosegold-dark via-rosegold to-rosegold-light flex items-center justify-center text-white shadow-md shadow-rosegold/25 transition-transform duration-500 group-hover:rotate-12">
+                        <!-- Icono SVG personalizado de mechón de cabello estilizado -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <path d="M6 19C6 12 10 8 15 5C13 9 13 13 17 16C13 16 10 17 8 20" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M9 4C7 8 7 12 9 15" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl sm:text-3xl font-bold tracking-wide text-charcoal block leading-none">EdyNur</span>
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-rosegold-dark font-medium block mt-0.5">Peinados &amp; Belleza</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces de navegación Escritorio -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-charcoal-light">
+                    <a href="#inicio" class="hover:text-rosegold-dark transition-colors">Inicio</a>
+                    <a href="#servicios" class="hover:text-rosegold-dark transition-colors">Servicios</a>
+                    <a href="#galeria" class="hover:text-rosegold-dark transition-colors">Lookbook</a>
+                    <a href="#experiencia" class="hover:text-rosegold-dark transition-colors">Esencia EdyNur</a>
+                    <a href="#reservar" class="btn-satin bg-charcoal text-cream hover:bg-rosegold-dark px-5 py-2.5 rounded-full transition-all duration-300 shadow-sm flex items-center gap-2">
+                        <i data-lucide="calendar-heart" class="w-4 h-4 text-rosegold-light"></i>
+                        <span>Agendar Cita</span>
+                    </a>
+                </nav>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl text-charcoal hover:bg-champagne/70 transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-rosegold/20 px-6 pt-3 pb-6 space-y-3 shadow-lg">
+            <a href="#inicio" class="mobile-link block py-2.5 text-base font-medium text-charcoal hover:text-rosegold-dark border-b border-champagne">Inicio</a>
+            <a href="#servicios" class="mobile-link block py-2.5 text-base font-medium text-charcoal hover:text-rosegold-dark border-b border-champagne">Servicios y Precios</a>
+            <a href="#galeria" class="mobile-link block py-2.5 text-base font-medium text-charcoal hover:text-rosegold-dark border-b border-champagne">Galería de Peinados</a>
+            <a href="#experiencia" class="mobile-link block py-2.5 text-base font-medium text-charcoal hover:text-rosegold-dark border-b border-champagne">Por Qué Elegirnos</a>
+            <div class="pt-2">
+                <a href="#reservar" class="mobile-link w-full flex items-center justify-center gap-2 bg-rosegold-dark text-white font-medium py-3.5 rounded-2xl shadow-md">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    Reservar mi Espacio
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. SECCIÓN HERO CON ANIMACIÓN DE ONDAS DE CABELLO Y DESTELLOS
+         ===================================================================== -->
+    <section id="inicio" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden bg-gradient-to-b from-champagne/70 via-cream to-cream">
+        
+        <!-- Partículas / Destellos flotantes decorativos -->
+        <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+            <div class="sparkle-float absolute top-28 left-[10%] text-rosegold/50" style="animation-delay: 0s;">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+            </div>
+            <div class="sparkle-float absolute top-44 right-[14%] text-rosegold-dark/40" style="animation-delay: 1.8s;">
+                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+            </div>
+            <div class="sparkle-float absolute bottom-32 left-[22%] text-rosegold/40" style="animation-delay: 3.2s;">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+            </div>
+            <!-- Halo difuminado oro rosa -->
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-rosegold-light/25 blur-3xl"></div>
+            <div class="absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-champagne blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Columna Izquierda: Propuesta de Valor -->
+                <div class="lg:col-span-6 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-rosegold/30 text-rosegold-dark text-xs font-semibold uppercase tracking-widest shadow-sm">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span>Arte Capilar &amp; Estilismo Exclusivo</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-charcoal leading-[1.12]">
+                        Cada hebra cuenta una historia de <span class="italic font-normal text-rosegold-dark">elegancia</span> y brillo natural.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-charcoal-light max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
+                        En <strong class="font-semibold text-charcoal">EdyNur</strong> diseñamos peinados de autor, ondas sedosas, recogidos nupciales y rituales de belleza personalizados para resaltar tu esencia en cada momento especial.
+                    </p>
+
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#reservar" class="btn-satin w-full sm:w-auto px-8 py-4 rounded-full bg-rosegold-dark hover:bg-charcoal text-white font-medium text-sm tracking-wide shadow-lg shadow-rosegold/30 transition-all duration-300 flex items-center justify-center gap-2.5">
+                            <span>Reservar mi Cita</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#galeria" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/90 hover:bg-champagne text-charcoal border border-rosegold/30 font-medium text-sm tracking-wide transition-all duration-300 flex items-center justify-center gap-2">
+                            <i data-lucide="images" class="w-4 h-4 text-rosegold-dark"></i>
+                            <span>Explorar Lookbook</span>
+                        </a>
+                    </div>
+
+                    <!-- Indicadores de confianza -->
+                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-rosegold/20 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">+500</p>
+                            <p class="text-xs text-charcoal-light">Clientas Radiantes</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">100%</p>
+                            <p class="text-xs text-charcoal-light">Productos Térmicos Pro</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">4.9 ★</p>
+                            <p class="text-xs text-charcoal-light">Valoración en Eventos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Composición Visual con Ondas de Seda Animadas -->
+                <div class="lg:col-span-6 relative flex justify-center">
+                    <div class="relative w-full max-w-md sm:max-w-lg">
+                        <!-- Marco decorativo girado -->
+                        <div class="absolute -inset-3 rounded-[2.5rem] border border-rosegold/40 rotate-3 transition-transform duration-700 hover:rotate-0"></div>
+                        
+                        <!-- Contenedor Principal de Imagen Hero -->
+                        <div class="relative rounded-[2.2rem] overflow-hidden shadow-2xl shadow-charcoal/15 aspect-[4/5] bg-champagne">
+                            <!-- REEMPLAZAR IMAGEN HERO: Coloca aquí tu mejor foto de peinado principal -->
+                            <img 
+                                src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80" 
+                                alt="Peinado elegante con ondas suaves en EdyNur" 
+                                onerror="this.src='https://placehold.co/800x1000/F2E6DF/A66955?text=EdyNur+Peinados'"
+                                class="w-full h-full object-cover object-center transition-transform duration-1000 hover:scale-105"
+                            >
+                            <!-- Degradado sutil inferior -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-transparent to-transparent"></div>
+                            
+                            <!-- Tarjeta flotante sobre la foto -->
+                            <div class="absolute bottom-5 left-5 right-5 bg-cream/95 backdrop-blur-md p-4 rounded-2xl border border-rosegold/20 shadow-lg flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-champagne flex items-center justify-center text-rosegold-dark">
+                                        <i data-lucide="wand-2" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-serif text-lg font-bold text-charcoal leading-tight">Ondas Hollywood &amp; Brillo Seda</p>
+                                        <p class="text-xs text-charcoal-light">Acabado de larga duración sin frizz</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-rosegold/15 text-rosegold-dark">Tendencia</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ondas SVG fluidas estilo mechones de cabello en la base del Hero -->
+        <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none pointer-events-none">
+            <svg class="relative block w-[105%] -left-[2.5%] h-14 sm:h-20 animate-silk-1" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,40 C300,110 500,-10 800,60 C1000,105 1120,50 1200,30 L1200,120 L0,120 Z" fill="#FAF7F5" fill-opacity="0.6"></path>
+            </svg>
+            <svg class="relative block w-[105%] -left-[2.5%] h-12 sm:h-16 -mt-10 animate-silk-2" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,70 C280,10 560,115 880,45 C1050,10 1150,60 1200,75 L1200,120 L0,120 Z" fill="#FAF7F5"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. CATÁLOGO DE SERVICIOS (PEINADOS Y BELLEZA)
+         ===================================================================== -->
+    <section id="servicios" class="py-20 lg:py-28 bg-cream relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Encabezado de Sección -->
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-xs font-semibold uppercase tracking-[0.25em] text-rosegold-dark">Carta de Estilismo</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal mt-2">Nuestros Servicios de Autor</h2>
+                <div class="w-20 h-0.5 bg-gradient-to-r from-transparent via-rosegold to-transparent mx-auto my-4"></div>
+                <p class="text-charcoal-light text-sm sm:text-base font-light">
+                    Seleccionamos técnicas delicadas que protegen la fibra capilar mientras esculpimos peinados inolvidables.
+                </p>
+            </div>
+
+            <!-- Grid de Tarjetas de Servicios -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                
+                <!-- Servicio 1 -->
+                <div class="reveal group bg-white rounded-3xl p-7 border border-rosegold/15 shadow-sm hover:shadow-xl hover:shadow-rosegold/10 transition-all duration-500 hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-champagne flex items-center justify-center text-rosegold-dark group-hover:bg-rosegold-dark group-hover:text-white transition-colors duration-300">
+                                <i data-lucide="crown" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs font-medium px-3 py-1 rounded-full bg-cream text-charcoal-light border border-rosegold/20">
+                                60 - 90 min
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-charcoal mb-2">Peinados para Eventos &amp; Novias</h3>
+                        <p class="text-sm text-charcoal-light leading-relaxed mb-6">
+                            Recogidos altos, moños bajos pulidos, semirecogidos románticos con tocados y fijación invisible resistente a toda la celebración.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-champagne flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-charcoal-light block">Desde</span>
+                            <span class="font-serif text-2xl font-bold text-rosegold-dark">$80.000</span>
+                        </div>
+                        <button onclick="selectServiceAndScroll('Peinados para Eventos & Novias')" class="text-sm font-medium text-charcoal hover:text-rosegold-dark inline-flex items-center gap-1.5 group/btn">
+                            <span>Agendar</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Servicio 2 -->
+                <div class="reveal group bg-white rounded-3xl p-7 border border-rosegold/15 shadow-sm hover:shadow-xl hover:shadow-rosegold/10 transition-all duration-500 hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-champagne flex items-center justify-center text-rosegold-dark group-hover:bg-rosegold-dark group-hover:text-white transition-colors duration-300">
+                                <i data-lucide="wind" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs font-medium px-3 py-1 rounded-full bg-cream text-charcoal-light border border-rosegold/20">
+                                45 - 60 min
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-charcoal mb-2">Ondas Glamour &amp; Brushing Seda</h3>
+                        <p class="text-sm text-charcoal-light leading-relaxed mb-6">
+                            Ondas al agua, rizos definidos con movimiento natural o liso espejo con termoprotección avanzada y sellado de puntas.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-champagne flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-charcoal-light block">Desde</span>
+                            <span class="font-serif text-2xl font-bold text-rosegold-dark">$95.00</span>
+                        </div>
+                        <button onclick="selectServiceAndScroll('Ondas Glamour & Brushing Seda')" class="text-sm font-medium text-charcoal hover:text-rosegold-dark inline-flex items-center gap-1.5 group/btn">
+                            <span>Agendar</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Servicio 3 -->
+                <div class="reveal group bg-white rounded-3xl p-7 border border-rosegold/15 shadow-sm hover:shadow-xl hover:shadow-rosegold/10 transition-all duration-500 hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-champagne flex items-center justify-center text-rosegold-dark group-hover:bg-rosegold-dark group-hover:text-white transition-colors duration-300">
+                                <i data-lucide="scissors" class="w-6 h-6 animate-snip"></i>
+                            </div>
+                            <span class="text-xs font-medium px-3 py-1 rounded-full bg-cream text-charcoal-light border border-rosegold/20">
+                                50 - 75 min
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-charcoal mb-2">Trenzas Artísticas &amp; Boho</h3>
+                        <p class="text-sm text-charcoal-light leading-relaxed mb-6">
+                            Trenzas espiga con volumen, coronas trenzadas, estilos boho-chic con accesorios perlados o hilos dorados a medida.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-champagne flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-charcoal-light block">Desde</span>
+                            <span class="font-serif text-2xl font-bold text-rosegold-dark">$115.000</span>
+                        </div>
+                        <button onclick="selectServiceAndScroll('Trenzas Artísticas & Boho')" class="text-sm font-medium text-charcoal hover:text-rosegold-dark inline-flex items-center gap-1.5 group/btn">
+                            <span>Agendar</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Servicio 4 -->
+                <div class="reveal group bg-white rounded-3xl p-7 border border-rosegold/15 shadow-sm hover:shadow-xl hover:shadow-rosegold/10 transition-all duration-500 hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-champagne flex items-center justify-center text-rosegold-dark group-hover:bg-rosegold-dark group-hover:text-white transition-colors duration-300">
+                                <i data-lucide="droplets" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs font-medium px-3 py-1 rounded-full bg-cream text-charcoal-light border border-rosegold/20">
+                                60 min
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-charcoal mb-2">Spa Capilar &amp; Hidratación Profunda</h3>
+                        <p class="text-sm text-charcoal-light leading-relaxed mb-6">
+                            Ritual nutritivo con keratina botánica, aceites esenciales y vaporización para devolver elasticidad, suavidad y brillo espejo.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-champagne flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-charcoal-light block">Desde</span>
+                            <span class="font-serif text-2xl font-bold text-rosegold-dark">$120.000</span>
+                        </div>
+                        <button onclick="selectServiceAndScroll('Spa Capilar & Hidratación Profunda')" class="text-sm font-medium text-charcoal hover:text-rosegold-dark inline-flex items-center gap-1.5 group/btn">
+                            <span>Agendar</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Servicio 5 -->
+                <div class="reveal group bg-white rounded-3xl p-7 border border-rosegold/15 shadow-sm hover:shadow-xl hover:shadow-rosegold/10 transition-all duration-500 hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-champagne flex items-center justify-center text-rosegold-dark group-hover:bg-rosegold-dark group-hover:text-white transition-colors duration-300">
+                                <i data-lucide="sparkles" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs font-medium px-3 py-1 rounded-full bg-cream text-charcoal-light border border-rosegold/20">
+                                75 min
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-charcoal mb-2">Maquillaje Social &amp; Glow</h3>
+                        <p class="text-sm text-charcoal-light leading-relaxed mb-6">
+                            Piel luminosa y aterciopelada con preparación dermatológica, diseño de mirada y acabado resistente para fotografía y eventos.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-champagne flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-charcoal-light block">Desde</span>
+                            <span class="font-serif text-2xl font-bold text-rosegold-dark">$140.000</span>
+                        </div>
+                        <button onclick="selectServiceAndScroll('Maquillaje Social & Glow')" class="text-sm font-medium text-charcoal hover:text-rosegold-dark inline-flex items-center gap-1.5 group/btn">
+                            <span>Agendar</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Servicio 6: Paquete Estrella -->
+                <div class="reveal group bg-gradient-to-br from-charcoal to-charcoal-dark text-cream rounded-3xl p-7 border border-rosegold/40 shadow-xl flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-rosegold/20 blur-2xl"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-rosegold/20 border border-rosegold/40 flex items-center justify-center text-rosegold-light">
+                                <i data-lucide="gem" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-rosegold text-white">
+                                Paquete Total Look
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-white mb-2">Experiencia EdyNur VIP</h3>
+                        <p class="text-sm text-champagne/80 leading-relaxed mb-6">
+                            Combo completo de Peinado de Gala + Maquillaje Social Glow + Ampolla de Brillo Seda Express. Ideal para graduaciones, bodas e invitadas.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/15 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-rosegold-light block">Precio Especial</span>
+                            <span class="font-serif text-2xl font-bold text-white">$160.00</span>
+                        </div>
+                        <button onclick="selectServiceAndScroll('Experiencia EdyNur VIP (Peinado + Maquillaje)')" class="px-4 py-2 rounded-full bg-rosegold hover:bg-rosegold-light hover:text-charcoal text-white text-xs font-semibold transition-colors">
+                            Elegir Pack
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. LOOKBOOK / GALERÍA FILTRABLE (IMÁGENES GENÉRICAS LISTAS PARA REEMPLAZAR)
+         ===================================================================== -->
+    <section id="galeria" class="py-20 lg:py-28 bg-champagne/45 border-y border-rosegold/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-[0.25em] text-rosegold-dark">Inspiración &amp; Estilo</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal mt-2">Lookbook EdyNur</h2>
+                </div>
+
+                <!-- Botones de Filtro por Categoría -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Filtrar peinados">
+                    <button class="filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-charcoal text-cream shadow-sm whitespace-nowrap" data-filter="todos">
+                        Todos los Estilos
+                    </button>
+                    <button class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-white/80 text-charcoal hover:bg-white border border-rosegold/20 whitespace-nowrap" data-filter="eventos">
+                        Novias &amp; Eventos
+                    </button>
+                    <button class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-white/80 text-charcoal hover:bg-white border border-rosegold/20 whitespace-nowrap" data-filter="ondas">
+                        Ondas &amp; Volumen
+                    </button>
+                    <button class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-white/80 text-charcoal hover:bg-white border border-rosegold/20 whitespace-nowrap" data-filter="trenzas">
+                        Trenzas &amp; Recogidos
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid de Galería -->
+            <!-- NOTA PARA EDYNUR: Reemplaza cada atributo src="..." con la ruta de tus propias fotografías (ej: "img/peinado1.jpg") -->
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Foto 1: Novias & Eventos -->
+                <div class="gallery-item group relative rounded-3xl overflow-hidden bg-white shadow-md aspect-[4/5] cursor-pointer" data-category="eventos" onclick="openLightbox(this)">
+                    <!-- REEMPLAZAR FOTO 1 -->
+                    <img 
+                        src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80" 
+                        alt="Recogido Nupcial Romántico" 
+                        onerror="this.src='https://placehold.co/600x750/F2E6DF/A66955?text=Peinado+Nupcial'"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/15 to-transparent opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-[11px] uppercase tracking-widest text-rosegold-light font-semibold">Novias &amp; Eventos</span>
+                        <h3 class="font-serif text-2xl text-white font-bold">Recogido Romántico Suave</h3>
+                        <p class="text-xs text-champagne/90 mt-1">Ideal para bodas y galas nocturnas</p>
+                    </div>
+                </div>
+
+                <!-- Foto 2: Ondas & Volumen -->
+                <div class="gallery-item group relative rounded-3xl overflow-hidden bg-white shadow-md aspect-[4/5] cursor-pointer" data-category="ondas" onclick="openLightbox(this)">
+                    <!-- REEMPLAZAR FOTO 2 -->
+                    <img 
+                        src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=800&q=80" 
+                        alt="Ondas Hollywood con Brillo" 
+                        onerror="this.src='https://placehold.co/600x750/F2E6DF/A66955?text=Ondas+Glamour'"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/15 to-transparent opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-[11px] uppercase tracking-widest text-rosegold-light font-semibold">Ondas &amp; Volumen</span>
+                        <h3 class="font-serif text-2xl text-white font-bold">Ondas Seda Hollywood</h3>
+                        <p class="text-xs text-champagne/90 mt-1">Movimiento natural y brillo espejo</p>
+                    </div>
+                </div>
+
+                <!-- Foto 3: Trenzas & Recogidos -->
+                <div class="gallery-item group relative rounded-3xl overflow-hidden bg-white shadow-md aspect-[4/5] cursor-pointer" data-category="trenzas" onclick="openLightbox(this)">
+                    <!-- REEMPLAZAR FOTO 3 -->
+                    <img 
+                        src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80" 
+                        alt="Trenza Boho Chic con Textura" 
+                        onerror="this.src='https://placehold.co/600x750/F2E6DF/A66955?text=Trenza+Boho'"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/15 to-transparent opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-[11px] uppercase tracking-widest text-rosegold-light font-semibold">Trenzas &amp; Recogidos</span>
+                        <h3 class="font-serif text-2xl text-white font-bold">Trenza Cascada Boho</h3>
+                        <p class="text-xs text-champagne/90 mt-1">Textura orgánica con acabado delicado</p>
+                    </div>
+                </div>
+
+                <!-- Foto 4: Ondas & Volumen -->
+                <div class="gallery-item group relative rounded-3xl overflow-hidden bg-white shadow-md aspect-[4/5] cursor-pointer" data-category="ondas" onclick="openLightbox(this)">
+                    <!-- REEMPLAZAR FOTO 4 -->
+                    <img 
+                        src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80" 
+                        alt="Brushing y Movimiento Natural" 
+                        onerror="this.src='https://placehold.co/600x750/F2E6DF/A66955?text=Brushing+Seda'"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/15 to-transparent opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-[11px] uppercase tracking-widest text-rosegold-light font-semibold">Ondas &amp; Volumen</span>
+                        <h3 class="font-serif text-2xl text-white font-bold">Brushing Volumen &amp; Luz</h3>
+                        <p class="text-xs text-champagne/90 mt-1">Cuerpo sedoso desde la raíz</p>
+                    </div>
+                </div>
+
+                <!-- Foto 5: Novias & Eventos -->
+                <div class="gallery-item group relative rounded-3xl overflow-hidden bg-white shadow-md aspect-[4/5] cursor-pointer" data-category="eventos" onclick="openLightbox(this)">
+                    <!-- REEMPLAZAR FOTO 5 -->
+                    <img 
+                        src="https://images.unsplash.com/photo-1526045478516-99145907023c?auto=format&fit=crop&w=800&q=80" 
+                        alt="Semirecogido con Tocado Floral" 
+                        onerror="this.src='https://placehold.co/600x750/F2E6DF/A66955?text=Semirecogido+Gala'"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/15 to-transparent opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-[11px] uppercase tracking-widest text-rosegold-light font-semibold">Novias &amp; Eventos</span>
+                        <h3 class="font-serif text-2xl text-white font-bold">Semirecogido Perlado</h3>
+                        <p class="text-xs text-champagne/90 mt-1">Equilibrio perfecto entre soltura y elegancia</p>
+                    </div>
+                </div>
+
+                <!-- Foto 6: Trenzas & Recogidos -->
+                <div class="gallery-item group relative rounded-3xl overflow-hidden bg-white shadow-md aspect-[4/5] cursor-pointer" data-category="trenzas" onclick="openLightbox(this)">
+                    <!-- REEMPLAZAR FOTO 6 -->
+                    <img 
+                        src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=800&q=80" 
+                        alt="Moño Bajo Pulido Elegante" 
+                        onerror="this.src='https://placehold.co/600x750/F2E6DF/A66955?text=Mo%C3%B1o+Pulido'"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/15 to-transparent opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-[11px] uppercase tracking-widest text-rosegold-light font-semibold">Trenzas &amp; Recogidos</span>
+                        <h3 class="font-serif text-2xl text-white font-bold">Clean Bun &amp; Trenza Fina</h3>
+                        <p class="text-xs text-champagne/90 mt-1">Sofisticación minimalista de pasarela</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. ESENCIA EDYNUR (POR QUÉ ELEGIRNOS)
+         ===================================================================== -->
+    <section id="experiencia" class="py-20 lg:py-28 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Imagen Editorial Izquierda -->
+                <div class="lg:col-span-5 reveal">
+                    <div class="relative rounded-3xl overflow-hidden shadow-xl aspect-[4/4] bg-champagne">
+                        <!-- REEMPLAZAR IMAGEN DE ESTUDIO / ESTILISTA -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80" 
+                            alt="Estudio de belleza y peinados EdyNur" 
+                            onerror="this.src='https://placehold.co/700x700/F2E6DF/A66955?text=Estudio+EdyNur'"
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute inset-0 ring-1 ring-inset ring-black/10 rounded-3xl"></div>
+                    </div>
+                </div>
+
+                <!-- Pilares de Calidad Derecha -->
+                <div class="lg:col-span-7 space-y-8 reveal">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-rosegold-dark">La Experiencia EdyNur</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal mt-2">
+                            Cuidamos la salud de tu cabello tanto como el diseño final.
+                        </h2>
+                    </div>
+
+                    <p class="text-charcoal-light leading-relaxed">
+                        Sabemos que un peinado extraordinario nace de un cabello sano, hidratado y tratado con mimo. Por eso cada cita inicia con un breve diagnóstico de tu textura capilar y el estilo de tu evento.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-rosegold/15">
+                            <div class="w-10 h-10 rounded-xl bg-champagne flex items-center justify-center text-rosegold-dark shrink-0">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-xl font-bold text-charcoal">Protección Térmica</h4>
+                                <p class="text-xs text-charcoal-light mt-1 leading-relaxed">Herramientas de titanio y cerámica con control inteligente de temperatura.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-rosegold/15">
+                            <div class="w-10 h-10 rounded-xl bg-champagne flex items-center justify-center text-rosegold-dark shrink-0">
+                                <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-xl font-bold text-charcoal">Asesoría Visagista</h4>
+                                <p class="text-xs text-charcoal-light mt-1 leading-relaxed">Adaptamos el volumen y las líneas del peinado a tus facciones y escote.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-rosegold/15">
+                            <div class="w-10 h-10 rounded-xl bg-champagne flex items-center justify-center text-rosegold-dark shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-xl font-bold text-charcoal">Fijación Sin Rigidez</h4>
+                                <p class="text-xs text-charcoal-light mt-1 leading-relaxed">Acabados flexibles, suaves al tacto y resistentes a la humedad.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-rosegold/15">
+                            <div class="w-10 h-10 rounded-xl bg-champagne flex items-center justify-center text-rosegold-dark shrink-0">
+                                <i data-lucide="home" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-xl font-bold text-charcoal">Estudio o a Domicilio</h4>
+                                <p class="text-xs text-charcoal-light mt-1 leading-relaxed">Atención personalizada en nuestro espacio o traslado para novias y grupos.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. FORMULARIO DE RESERVA INTERACTIVO CON CONFIRMACIÓN WHATSAPP
+         ===================================================================== -->
+    <section id="reservar" class="py-20 lg:py-28 bg-gradient-to-b from-champagne/60 to-cream relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="bg-white rounded-[2.5rem] p-7 sm:p-12 shadow-xl shadow-charcoal/5 border border-rosegold/20 reveal">
+                <div class="text-center max-w-xl mx-auto mb-10">
+                    <span class="text-xs font-semibold uppercase tracking-[0.25em] text-rosegold-dark">Agenda tu Momento</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2">Reserva tu Cita en EdyNur</h2>
+                    <p class="text-sm text-charcoal-light mt-2">
+                        Completa tus datos y genera al instante tu solicitud de cita lista para confirmar por WhatsApp.
+                    </p>
+                </div>
+
+                <form id="booking-form" class="space-y-6" novalidate>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Nombre Completo -->
+                        <div>
+                            <label for="client-name" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">Tu Nombre *</label>
+                            <input type="text" id="client-name" required placeholder="Ej. Camila Morales" class="w-full px-4 py-3.5 rounded-2xl bg-cream/70 border border-rosegold/25 text-charcoal text-sm focus:outline-none focus:border-rosegold-dark focus:bg-white transition-colors">
+                            <p id="error-name" class="hidden text-xs text-red-600 mt-1.5">Por favor ingresa tu nombre.</p>
+                        </div>
+
+                        <!-- Teléfono / WhatsApp -->
+                        <div>
+                            <label for="client-phone" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">Tu WhatsApp / Teléfono *</label>
+                            <input type="tel" id="client-phone" required placeholder="Ej. +57 300 123 4567" class="w-full px-4 py-3.5 rounded-2xl bg-cream/70 border border-rosegold/25 text-charcoal text-sm focus:outline-none focus:border-rosegold-dark focus:bg-white transition-colors">
+                            <p id="error-phone" class="hidden text-xs text-red-600 mt-1.5">Ingresa un número de contacto válido.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <!-- Servicio Deseado -->
+                        <div class="sm:col-span-1">
+                            <label for="service-select" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">Servicio *</label>
+                            <select id="service-select" class="w-full px-4 py-3.5 rounded-2xl bg-cream/70 border border-rosegold/25 text-charcoal text-sm focus:outline-none focus:border-rosegold-dark focus:bg-white transition-colors">
+                                <option value="Peinados para Eventos & Novias">Peinados Eventos &amp; Novias</option>
+                                <option value="Ondas Glamour & Brushing Seda">Ondas Glamour &amp; Brushing</option>
+                                <option value="Trenzas Artísticas & Boho">Trenzas Artísticas &amp; Boho</option>
+                                <option value="Spa Capilar & Hidratación Profunda">Spa Capilar &amp; Brillo</option>
+                                <option value="Maquillaje Social & Glow">Maquillaje Social &amp; Glow</option>
+                                <option value="Experiencia EdyNur VIP (Peinado + Maquillaje)">Experiencia EdyNur VIP</option>
+                            </select>
+                        </div>
+
+                        <!-- Fecha Preferida -->
+                        <div>
+                            <label for="booking-date" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">Fecha Deseada *</label>
+                            <input type="date" id="booking-date" required class="w-full px-4 py-3.5 rounded-2xl bg-cream/70 border border-rosegold/25 text-charcoal text-sm focus:outline-none focus:border-rosegold-dark focus:bg-white transition-colors">
+                            <p id="error-date" class="hidden text-xs text-red-600 mt-1.5">Selecciona una fecha.</p>
+                        </div>
+
+                        <!-- Hora Preferida -->
+                        <div>
+                            <label for="booking-time" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">Horario *</label>
+                            <select id="booking-time" class="w-full px-4 py-3.5 rounded-2xl bg-cream/70 border border-rosegold/25 text-charcoal text-sm focus:outline-none focus:border-rosegold-dark focus:bg-white transition-colors">
+                                <option value="09:00 AM">09:00 AM</option>
+                                <option value="10:30 AM">10:30 AM</option>
+                                <option value="12:00 PM">12:00 PM</option>
+                                <option value="02:30 PM">02:30 PM</option>
+                                <option value="04:00 PM">04:00 PM</option>
+                                <option value="05:30 PM">05:30 PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Notas adicionales -->
+                    <div>
+                        <label for="booking-notes" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">Detalles de tu cabello o evento (Opcional)</label>
+                        <textarea id="booking-notes" rows="3" placeholder="Cuéntanos el largo de tu cabello, si llevarás tocado o el tipo de evento..." class="w-full px-4 py-3 rounded-2xl bg-cream/70 border border-rosegold/25 text-charcoal text-sm focus:outline-none focus:border-rosegold-dark focus:bg-white transition-colors"></textarea>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit" class="btn-satin w-full py-4 rounded-2xl bg-charcoal hover:bg-rosegold-dark text-white font-medium text-sm tracking-wide shadow-lg transition-all duration-300 flex items-center justify-center gap-2.5">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-rosegold-light"></i>
+                            <span>Confirmar Solicitud de Cita</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         7. PIE DE PÁGINA (FOOTER)
+         ===================================================================== -->
+    <footer class="bg-charcoal text-champagne/85 pt-16 pb-10 border-t border-rosegold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Marca -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-rosegold flex items-center justify-center text-white">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M6 19C6 12 10 8 15 5C13 9 13 13 17 16C13 16 10 17 8 20" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="font-serif text-2xl font-bold text-white tracking-wide">EdyNur</span>
+                    </div>
+                    <p class="text-sm text-champagne/70 leading-relaxed max-w-xs">
+                        Estudio especializado en peinados de autor, ondas sedosas y estilismo de belleza para mujeres que desean brillar con naturalidad.
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="#reservar" aria-label="Instagram EdyNur" class="w-10 h-10 rounded-full bg-white/5 hover:bg-rosegold text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#reservar" aria-label="Facebook EdyNur" class="w-10 h-10 rounded-full bg-white/5 hover:bg-rosegold text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#reservar" aria-label="WhatsApp EdyNur" class="w-10 h-10 rounded-full bg-white/5 hover:bg-rosegold text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Horarios -->
+                <div class="space-y-4">
+                    <h4 class="font-serif text-xl font-bold text-white">Horarios de Atención</h4>
+                    <ul class="space-y-2.5 text-sm text-champagne/75">
+                        <li class="flex justify-between max-w-xs">
+                            <span>Martes a Viernes:</span>
+                            <span class="text-white font-medium">9:00 AM – 7:00 PM</span>
+                        </li>
+                        <li class="flex justify-between max-w-xs">
+                            <span>Sábados (Eventos):</span>
+                            <span class="text-white font-medium">8:00 AM – 8:00 PM</span>
+                        </li>
+                        <li class="flex justify-between max-w-xs">
+                            <span>Domingos y Festivos:</span>
+                            <span class="text-rosegold-light font-medium">Previa Cita Especial</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contacto -->
+                <div class="space-y-4">
+                    <h4 class="font-serif text-xl font-bold text-white">+573242289055 &amp; Cra 5B No. 34B-45 2do Piso Barranquilla</h4>
+                    <ul class="space-y-3 text-sm text-champagne/75">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-rosegold-light shrink-0 mt-1"></i>
+                            <span>Cra 5B No. 34B-45 2do. Piso Barranquilla</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-4 h-4 text-rosegold-light shrink-0"></i>
+                            <span>+57 3242289055</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-4 h-4 text-rosegold-light shrink-0"></i>
+                            <span>nurysgonzalez95@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-champagne/50">
+                <p>&copy; <span id="current-year"></span> EdyNur Peinados &amp; Belleza. Todos los derechos reservados.</p>
+                <p>Diseñado con elegancia para resaltar tu belleza natural.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODAL DE CONFIRMACIÓN DE RESERVA + WHATSAPP
+         ===================================================================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/70 backdrop-blur-sm">
+        <div class="bg-cream rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl border border-rosegold/30 relative animate-[fadeIn_0.3s_ease]">
+            <button onclick="closeModal()" aria-label="Cerrar ventana" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-champagne hover:bg-rosegold hover:text-white flex items-center justify-center text-charcoal transition-colors">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <div class="w-14 h-14 rounded-2xl bg-rosegold/15 text-rosegold-dark flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+            </div>
+
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal text-center">¡Resumen de tu Cita!</h3>
+            <p class="text-xs text-charcoal-light text-center mt-1 mb-5">
+                Tu solicitud está lista. Envía este resumen por WhatsApp a EdyNur para confirmar disponibilidad al instante.
+            </p>
+
+            <div id="booking-summary-box" class="bg-white rounded-2xl p-4 border border-rosegold/20 text-sm text-charcoal space-y-2 mb-6">
+                <!-- Contenido inyectado dinámicamente -->
+            </div>
+
+            <div class="space-y-3">
+                <a id="whatsapp-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md transition-colors">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Enviar por WhatsApp a EdyNur</span>
+                </a>
+                <button onclick="copySummary()" class="w-full py-3 px-5 rounded-2xl bg-champagne hover:bg-rosegold/25 text-charcoal font-medium text-xs flex items-center justify-center gap-2 transition-colors">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                    <span id="copy-btn-text">Copiar resumen de reserva</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         LIGHTBOX PARA VER FOTOS DEL LOOKBOOK EN GRANDE
+         ===================================================================== -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/90 backdrop-blur-md" onclick="closeLightbox()">
+        <div class="relative max-w-2xl w-full rounded-3xl overflow-hidden bg-charcoal shadow-2xl" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" aria-label="Cerrar vista previa" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-charcoal/70 hover:bg-rosegold text-white flex items-center justify-center transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <img id="lightbox-img" src="" alt="" class="w-full max-h-[75vh] object-cover">
+            <div class="p-5 bg-charcoal text-white flex items-center justify-between">
+                <div>
+                    <span id="lightbox-cat" class="text-xs uppercase tracking-widest text-rosegold-light"></span>
+                    <h4 id="lightbox-title" class="font-serif text-2xl font-bold"></h4>
+                </div>
+                <a href="#reservar" onclick="closeLightbox()" class="px-5 py-2.5 rounded-full bg-rosegold hover:bg-rosegold-dark text-white text-xs font-semibold transition-colors">
+                    Pedir este Peinado
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT DE INTERACTIVIDAD Y ANIMACIONES
+         ===================================================================== -->
+    <script>
+        // CONFIGURACIÓN DE WHATSAPP DE EDYNUR (Reemplaza con tu número real con código de país, sin el símbolo +)
+        const EDYNUR_WHATSAPP_NUMBER = "573242289055";
+
+        // Inicializar iconos Lucide
+        lucide.createIcons();
+
+        // Año actual en el footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Fecha mínima de reserva = hoy
+        const dateInput = document.getElementById('booking-date');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.setAttribute('min', today);
+            dateInput.value = today;
+        }
+
+        // 1. Menú móvil desplegable
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Animaciones suaves al hacer scroll (IntersectionObserver)
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 3. Filtro de Galería / Lookbook
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Actualizar estilos activos
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-charcoal', 'text-cream', 'shadow-sm');
+                    b.classList.add('bg-white/80', 'text-charcoal', 'border', 'border-rosegold/20');
+                });
+                btn.classList.remove('bg-white/80', 'text-charcoal', 'border', 'border-rosegold/20');
+                btn.classList.add('bg-charcoal', 'text-cream', 'shadow-sm');
+
+                const selectedCategory = btn.getAttribute('data-filter');
+
+                galleryItems.forEach(item => {
+                    const itemCategory = item.getAttribute('data-category');
+                    if (selectedCategory === 'todos' || itemCategory === selectedCategory) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // 4. Lightbox de Galería
+        function openLightbox(cardElement) {
+            const img = cardElement.querySelector('img');
+            const category = cardElement.querySelector('span').textContent;
+            const title = cardElement.querySelector('h3').textContent;
+
+            document.getElementById('lightbox-img').src = img.src;
+            document.getElementById('lightbox-img').alt = title;
+            document.getElementById('lightbox-cat').textContent = category;
+            document.getElementById('lightbox-title').textContent = title;
+
+            const lightbox = document.getElementById('lightbox-modal');
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox-modal');
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+        }
+
+        // 5. Seleccionar servicio desde tarjeta y bajar al formulario
+        function selectServiceAndScroll(serviceName) {
+            const select = document.getElementById('service-select');
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value === serviceName) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+            document.getElementById('reservar').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 6. Validación del Formulario y Generación de Resumen WhatsApp
+        const bookingForm = document.getElementById('booking-form');
+        let lastSummaryText = "";
+
+        bookingForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('client-name').value.trim();
+            const phone = document.getElementById('client-phone').value.trim();
+            const service = document.getElementById('service-select').value;
+            const date = document.getElementById('booking-date').value;
+            const time = document.getElementById('booking-time').value;
+            const notes = document.getElementById('booking-notes').value.trim();
+
+            // Validaciones visuales
+            let valid = true;
+            document.getElementById('error-name').classList.toggle('hidden', name.length >= 2);
+            if (name.length < 2) valid = false;
+
+            document.getElementById('error-phone').classList.toggle('hidden', phone.length >= 6);
+            if (phone.length < 6) valid = false;
+
+            document.getElementById('error-date').classList.toggle('hidden', Boolean(date));
+            if (!date) valid = false;
+
+            if (!valid) return;
+
+            // Construir resumen estructurado
+            const summaryHTML = `
+                <p><span class="text-charcoal-light">Clienta:</span> <strong>${escapeHTML(name)}</strong></p>
+                <p><span class="text-charcoal-light">Contacto:</span> <strong>${escapeHTML(phone)}</strong></p>
+                <p><span class="text-charcoal-light">Servicio:</span> <strong class="text-rosegold-dark">${escapeHTML(service)}</strong></p>
+                <p><span class="text-charcoal-light">Fecha y Hora:</span> <strong>${escapeHTML(date)} a las ${escapeHTML(time)}</strong></p>
+                ${notes ? `<p><span class="text-charcoal-light">Notas:</span> ${escapeHTML(notes)}</p>` : ''}
+            `;
+
+            document.getElementById('booking-summary-box').innerHTML = summaryHTML;
+
+            lastSummaryText = `Hola *EdyNur* ✨, me gustaría agendar una cita:\n\n` +
+                `• *Nombre:* ${name}\n` +
+                `• *Teléfono:* ${phone}\n` +
+                `• *Servicio:* ${service}\n` +
+                `• *Fecha:* ${date}\n` +
+                `• *Hora:* ${time}\n` +
+                (notes ? `• *Detalles:* ${notes}\n` : '') +
+                `\n¿Tienen disponibilidad en este horario?`;
+
+            const whatsappURL = `https://wa.me/${EDYNUR_WHATSAPP_NUMBER}?text=${encodeURIComponent(lastSummaryText)}`;
+            document.getElementById('whatsapp-direct-link').href = whatsappURL;
+
+            // Mostrar modal
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        });
+
+        function closeModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copySummary() {
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = lastSummaryText;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextarea);
+
+            const copyBtnText = document.getElementById('copy-btn-text');
+            copyBtnText.textContent = "¡Resumen copiado al portapapeles!";
+            setTimeout(() => {
+                copyBtnText.textContent = "Copiar resumen de reserva";
+            }, 2500);
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+    </script>
+</body>
+</html>
